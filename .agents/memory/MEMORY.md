@@ -1,0 +1,2 @@
+- [Orval zod/types Params name collision](orval-params-collision.md) — operations with both a path param and query params break the api-zod barrel; fix in hand-written index.ts, not generated files.
+- [Orval email/uri format zod incompatibility](orval-zod-format-incompatibility.md) — avoid `format: email`/`format: uri` in openapi.yaml; installed zod version lacks top-level `zod.email()`/`zod.url()`.

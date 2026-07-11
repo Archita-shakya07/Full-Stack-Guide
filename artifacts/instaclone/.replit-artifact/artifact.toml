@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "InstaClone"
+version = "1.0.0"
+id = "artifacts/instaclone"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21450
+
+[services.development]
+run = "pnpm --filter @workspace/instaclone run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/instaclone", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/instaclone/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21450"
+BASE_PATH = "/"

@@ -1,0 +1,83 @@
+Build a complete, production-quality full-stack "Mini Instagram Clone" web application 
+called "InstaClone." This is a college/internship Week 3 assignment and must be fully 
+functional, bug-free, and demo-ready.
+
+## TECH STACK (use exactly this)
+- Frontend: Next.js (App Router) + React.js + Tailwind CSS
+- Backend: Node.js + Express.js (RESTful API)
+- Database: MongoDB with Mongoose
+- Auth: JWT (access + refresh tokens), bcrypt for password hashing
+- Image uploads: Multer + Cloudinary
+- Real-time updates: Socket.io (for live likes, comments, and notifications)
+
+## CORE FEATURES (all mandatory)
+1. User Authentication
+   - Signup/login/logout with hashed passwords (bcrypt)
+   - JWT-based sessions with refresh token rotation
+   - Input validation and rate limiting on auth routes
+   - Protected routes/middleware on backend and frontend
+
+2. Post Creation
+   - Upload image + caption, store image via Cloudinary, metadata in MongoDB
+   - Client-side image preview and compression before upload
+
+3. Feed System
+   - Dynamic, paginated/infinite-scroll feed of all posts, newest first
+   - Skeleton loaders while fetching
+
+4. Like Feature
+   - Like/unlike with optimistic UI update
+   - Real-time like count sync via Socket.io across open sessions
+
+5. Comment System
+   - Add/view/delete own comments
+   - Real-time comment updates via Socket.io
+
+6. Profile Page
+   - Editable bio, avatar, name, location
+   - Grid of the user's own posts, followers/following counts
+
+## BONUS FEATURES (include all of these)
+- Follow/unfollow users
+- Dark mode AND light mode with a smooth toggle (persist preference)
+- Save/bookmark posts
+- Real-time notifications (likes, comments, follows) via Socket.io
+- Fully responsive (mobile, tablet, desktop) — match the reference layout style 
+  (sidebar nav on desktop, bottom nav on mobile)
+- Deployment-ready config (env files, build scripts, README with setup steps)
+
+## DESIGN REQUIREMENTS
+- Modern, clean UI inspired by Instagram's actual layout (left sidebar nav, center feed, 
+  right suggestions/profile panel on desktop; bottom tab bar on mobile)
+- Both light and dark themes must look intentionally designed, not just inverted colors 
+  — use a cohesive accent color, proper contrast, smooth transitions
+- Micro-interactions: heart animation on like, hover states, loading skeletons, toast 
+  notifications for actions
+- Use a component library approach (reusable Button, Modal, Avatar, PostCard, etc.)
+
+## SECURITY & PRIVACY REQUIREMENTS (mandatory)
+- Never expose passwords, tokens, or emails in API responses
+- Hash passwords with bcrypt (min 10 salt rounds)
+- Sanitize all user inputs to prevent NoSQL injection and XSS
+- Use HTTPS-only, HttpOnly, SameSite cookies for tokens where possible
+- Rate-limit login/signup endpoints to prevent brute force
+- Validate file uploads (type, size limit) to prevent malicious file uploads
+- Add CORS configuration restricted to the frontend origin only
+- Do not log sensitive user data (passwords, tokens) to console or files
+- Allow users to delete their own account and data (basic privacy control)
+- Environment variables (.env) for all secrets — never hardcode API keys or DB URIs
+
+## CODE QUALITY REQUIREMENTS
+- Clean folder structure separating routes, controllers, models, middleware (backend) 
+  and components, pages, hooks, context (frontend)
+- Proper error handling on every API route (try/catch + consistent error response shape)
+- Loading and error states handled gracefully on every frontend data fetch — no blank 
+  screens or unhandled promise rejections
+- Add comments explaining key logic
+- Provide a README.md with: setup instructions, .env.example, tech stack summary, 
+  and feature list
+
+## DELIVERABLE
+Provide the complete file structure and full code for both frontend and backend, 
+ready to run locally with `npm install` and standard start scripts. Confirm there are 
+no missing imports, broken routes, or unhandled edge cases before finalizing.
